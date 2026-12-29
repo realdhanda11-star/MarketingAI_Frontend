@@ -1,3 +1,4 @@
+
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth';
@@ -17,6 +18,7 @@ import { Alerts } from '@/pages/Alerts';
 import { Reports } from '@/pages/Reports';
 import { Settings } from '@/pages/Settings';
 import { Admin } from '@/pages/Admin';
+import { PrivacyPolicy } from '@/pages/PrivacyPolicy';
 import { ScrollToTop } from '@/components/ScrollToTop';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -71,6 +73,7 @@ function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
         <Route path="/login" element={<PublicOnlyRoute><Login /></PublicOnlyRoute>} />
         <Route path="/signup" element={<PublicOnlyRoute><Signup /></PublicOnlyRoute>} />
         <Route
